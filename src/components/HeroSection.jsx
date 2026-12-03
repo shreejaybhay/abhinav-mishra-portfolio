@@ -11,12 +11,12 @@ export default function HeroSection() {
         <div className="min-h-[calc(100svh-69px)] md:min-h-[calc(100svh-73px)] pt-8 sm:pt-10 lg:pt-12 pb-0 flex flex-col justify-between gap-8 sm:gap-10">
           {/* Main Split: Left Typography & Right Portrait share exact vertical center */}
           <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            <div className="lg:col-span-7">
-              <h1 className="font-sans font-semibold text-[clamp(3rem,5.4vw,5.75rem)] leading-[0.98] tracking-[-0.035em] text-ink text-balance">
-                Abhinav Mishra
+            <div className="lg:col-span-7 min-w-0">
+              <h1 className="font-sans font-semibold text-[clamp(2.25rem,3.9vw,4.1rem)] leading-[1.02] tracking-[-0.035em] text-ink lg:whitespace-nowrap text-balance">
+                Abhinavkumar Mishra
               </h1>
 
-              <p className="mt-5 sm:mt-6 font-serif text-[clamp(1.85rem,3vw,3rem)] leading-[1.15] tracking-[-0.015em] text-ink-muted max-w-[28ch] text-balance">
+              <p className="mt-4 sm:mt-5 font-serif text-[clamp(1.65rem,2.6vw,2.65rem)] leading-[1.15] tracking-[-0.015em] text-ink-muted max-w-[28ch] text-balance">
                 Building durable businesses across maritime, fintech, and
                 software.
               </p>
