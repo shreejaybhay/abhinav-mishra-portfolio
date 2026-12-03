@@ -6,51 +6,58 @@ export const NAV_LINKS = [
 ];
 
 export const ABOUT_METRICS = [
-    { value: "2+", label: "Companies Led" },
-    { value: "70,000+", label: "Seafarers Served" },
-    { value: "AI & ML", label: "Core Expertise" },
-    { value: "2023", label: "Graduated" },
+    { value: "70,000+", label: "Indian seafarers guided" },
+    { value: "30+", label: "Pan-India agency partners" },
+    { value: "2018", label: "Operating across Mumbai markets" },
 ];
 
 export const JOURNEY_ITEMS = [
     {
-        period: "2026 — Present",
-        title: "Sapphire Infotech Solutions",
+        period: "2026–Present",
+        title: "Crescent Technovate Private Limited",
         role: "Founder",
         summary:
-            "Digital engineering partner building high-performance websites, web apps, and scalable architectures.",
-        ventureKey: "sapphire",
-    },
-    {
-        period: "Dec 2023 — Mar 2026",
-        title: "HPAY",
-        role: "Director",
-        summary:
-            "Financial inclusion platform delivering UPI, AEPS, bill payments, and travel bookings to rural & semi-urban India.",
-        ventureKey: "hpay",
-    },
-    {
-        period: "2022 — Present",
-        title: "Hari Om Thalassic",
-        role: "Founder",
-        summary:
-            "Pan-India maritime venture supporting merchant navy professionals across training, documentation, and career growth.",
-        ventureKey: "thalassic",
-    },
-    {
-        period: "2021 — 2022",
-        title: "Marine Industry",
-        role: "Ecosystem & Relations",
-        summary:
-            "Built direct industry relationships with merchant navy institutes, shipping companies, and agencies across Mumbai & Navi Mumbai.",
+            "Partnering with emerging and established businesses to adopt modern software and expand market reach while building dedicated local engineering teams.",
         ventureKey: null,
     },
     {
-        period: "2018 — 2021",
+        period: "2026–Present",
+        title: "CRESCENT TECHWORKS INNOVATIONS LLP",
+        role: "Founder",
+        summary:
+            "Digital engineering practice delivering high-performance websites, web applications, and scalable architectures.",
+        ventureKey: "crescent",
+    },
+    {
+        period: "Dec 2023–Mar 2026",
+        title: "HPAY",
+        role: "Former Director",
+        summary:
+            "Co-led rural and semi-urban fintech operations after graduation, establishing local market trust and industry partnerships before concluding operations in 2026.",
+        ventureKey: "hpay",
+    },
+    {
+        period: "2022–Present",
+        title: "Hari Om Thalassic",
+        role: "Founder",
+        summary:
+            "Established on a family maritime foundation at DMT Bombay to guide Indian seafarers through training, documentation compliance, and career progression.",
+        ventureKey: "thalassic",
+    },
+    {
+        period: "2021–2022",
+        title: "Marine Industry",
+        role: "Ecosystem & Relations",
+        summary:
+            "Built direct relationships with merchant navy institutes, shipping companies, and crewing agencies across Mumbai and Navi Mumbai.",
+        ventureKey: null,
+    },
+    {
+        period: "2018–2021",
         title: "Hari Om Enterprises",
         role: "Sales & Client Operations",
         summary:
-            "Developed foundational expertise in customer understanding, relationship management, and operations.",
+            "Developed foundational expertise in commercial operations, customer needs, and long-term relationship management.",
         ventureKey: null,
     },
 ];
@@ -60,8 +67,12 @@ export const VENTURES = {
         shortName: "Hari Om Thalassic",
         name: "Hari Om Thalassic",
         meta: "Est. 2022 · Maritime",
+        topicValue: "Hari Om Thalassic",
+        statusLabel: "Active · Mumbai & Pan-India",
+        logo: "/images/hari-om-thalassic.png",
+        logoAlt: "Hari Om Thalassic logo",
         overview:
-            "Supporting merchant navy professionals at every stage of their career with trusted guidance, maritime documentation, training coordination, and Pan-India industry connections.",
+            "Established in 2022 after recognizing the maritime sector's growth during the 2020 lockdown and national marine initiatives. Building on a family foundation at DMT Bombay, we work closely with Indian seafarers, the backbone of the industry, while partnering with maritime leaders nationwide.",
         stats: [
             { value: "70,000+", label: "Seafarers served" },
             { value: "100%", label: "Annual revenue growth" },
@@ -91,10 +102,14 @@ export const VENTURES = {
             },
         ],
     },
-    sapphire: {
-        shortName: "Sapphire Infotech",
-        name: "Sapphire Infotech Solutions",
-        meta: "Founded 2026 · Digital Solution Partner",
+    crescent: {
+        shortName: "Crescent Techworks",
+        name: "CRESCENT TECHWORKS INNOVATIONS LLP",
+        meta: "Est. 2026 · Digital Engineering",
+        topicValue: "CRESCENT TECHWORKS INNOVATIONS LLP",
+        statusLabel: "Active · Software & Digital Systems",
+        logo: "/images/crescent-techworks.webp",
+        logoAlt: "CRESCENT TECHWORKS INNOVATIONS LLP logo",
         overview:
             "We build modern websites, web applications, and digital experiences engineered for speed, clarity, and measurable business growth.",
         stats: [
@@ -118,9 +133,13 @@ export const VENTURES = {
     hpay: {
         shortName: "HPAY",
         name: "HPAY",
-        meta: "2023 – 2026 · Financial Inclusion",
+        meta: "2023–2026 · Financial Inclusion",
+        topicValue: "HPAY / Fintech Partnership",
+        statusLabel: "Concluded March 2026 · Financial Inclusion",
+        logo: "/images/hpay-logo.png",
+        logoAlt: "HPAY logo",
         overview:
-            "Bridging banking infrastructure gaps in rural and semi-urban India with accessible, secure, and convenient digital financial services.",
+            "Launched in 2023 after graduation out of a passion for fintech, HPAY bridged banking gaps in rural and semi-urban India while building strong local market bonds with industry leaders before concluding in 2026 ahead of a new fintech venture.",
         stats: [
             { value: "UPI", label: "Instant transfers" },
             { value: "AEPS", label: "Aadhaar banking" },

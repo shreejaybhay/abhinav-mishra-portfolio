@@ -1,7 +1,9 @@
 "use client";
 
 import { useRef } from "react";
+import Image from "next/image";
 import { VENTURES } from "@/data/portfolioData";
+import { ArrowDown, ArrowRight } from "./Icons";
 
 export default function VenturesSection({ activeVenture, setActiveVenture }) {
   const ventureEntries = Object.entries(VENTURES);
@@ -30,168 +32,284 @@ export default function VenturesSection({ activeVenture, setActiveVenture }) {
     }
   };
 
+  const handleInquireVenture = () => {
+    window.dispatchEvent(
+      new CustomEvent("portfolio:select-topic", {
+        detail: currentVenture.topicValue || currentVenture.name,
+      })
+    );
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    document
+      .getElementById("contact")
+      ?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+    requestAnimationFrame(() => {
+      document.getElementById("name")?.focus({ preventScroll: true });
+    });
+  };
+
   return (
     <section
       id="ventures"
       aria-labelledby="ventures-heading"
-      className="w-full bg-[#1E222B] text-[#F8F9FA] py-20 sm:py-24 lg:py-28"
+      className="w-full bg-bone-soft border-y border-ink/12 text-ink py-20 sm:py-24 lg:py-28"
     >
       <div className="w-full max-w-[1600px] mx-auto px-6 sm:px-10 lg:px-14 xl:px-20">
-        {/* Section Header */}
-        <div>
-          <p className="font-mono text-[11px] tracking-[0.14em] uppercase text-[#9BB2FF] mb-2.5">
-            Ventures
-          </p>
-          <h2
-            id="ventures-heading"
-            className="font-sans font-semibold text-[clamp(1.75rem,2.5vw,2.25rem)] leading-[1.15] tracking-[-0.025em] text-[#F8F9FA]"
-          >
-            Building across sectors.
-          </h2>
-        </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-y-10 lg:gap-x-12 items-start">
+          {/* Left Rail: Section Title & Vertical Venture Selector */}
+          <div className="lg:col-span-4 lg:sticky lg:top-24 min-w-0">
+            <p className="text-sm font-medium text-cobalt">Ventures</p>
+            <h2
+              id="ventures-heading"
+              className="mt-2 font-sans font-semibold text-3xl sm:text-4xl leading-[1.12] tracking-[-0.025em] text-ink"
+            >
+              Building across sectors.
+            </h2>
+            <p className="mt-3.5 text-base leading-[1.6] text-ink-muted max-w-[34ch] text-pretty">
+              Founded enterprises across maritime services, software engineering,
+              and rural fintech.
+            </p>
 
-        {/* 3-Up Overview Selector */}
-        <div
-          role="tablist"
-          aria-label="Ventures"
-          className="mt-8 sm:mt-10 grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5"
-        >
-          {ventureEntries.map(([key, venture], index) => {
-            const isSelected = activeVenture === key;
-            const leadStat = venture.stats[0];
-            return (
-              <button
-                key={key}
-                ref={(el) => {
-                  tabRefs.current[index] = el;
-                }}
-                id={`venture-tab-${key}`}
-                type="button"
-                role="tab"
-                aria-selected={isSelected}
-                aria-controls={`venture-panel-${key}`}
-                tabIndex={isSelected ? 0 : -1}
-                onClick={() => setActiveVenture(key)}
-                onKeyDown={(e) => handleTabKeyDown(e, index)}
-                className={`relative text-left p-5 sm:p-6 flex flex-col justify-between gap-5 border transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-[#9BB2FF] focus-visible:outline-offset-2 cursor-pointer ${
-                  isSelected
-                    ? "bg-[#2B313E] border-white/20"
-                    : "bg-[#242934] border-white/10 hover:bg-[#2B313E]/80 hover:border-white/20"
-                }`}
-              >
-                <span
-                  aria-hidden="true"
-                  className={`absolute inset-x-0 top-0 h-[2px] bg-[#9BB2FF] transition-opacity duration-150 ${
-                    isSelected ? "opacity-100" : "opacity-0"
-                  }`}
-                />
-                <div>
-                  <p
-                    className={`text-[12.5px] font-medium transition-colors duration-150 ${
-                      isSelected ? "text-[#9BB2FF]" : "text-[#AEB5C4]"
+            <div
+              role="tablist"
+              aria-label="Ventures"
+              aria-orientation="vertical"
+              className="mt-8 border-y border-ink/12 divide-y divide-ink/12"
+            >
+              {ventureEntries.map(([key, venture], index) => {
+                const isSelected = activeVenture === key;
+                return (
+                  <button
+                    key={key}
+                    ref={(el) => {
+                      tabRefs.current[index] = el;
+                    }}
+                    id={`venture-tab-${key}`}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    aria-controls={`venture-panel-${key}`}
+                    aria-label={`${venture.name} — ${venture.meta}`}
+                    tabIndex={isSelected ? 0 : -1}
+                    onClick={() => setActiveVenture(key)}
+                    onKeyDown={(e) => handleTabKeyDown(e, index)}
+                    className={`relative w-full text-left py-4 pl-4 pr-3 flex items-center justify-between gap-4 min-h-[76px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-cobalt focus-visible:outline-offset-2 cursor-pointer ${
+                      isSelected ? "bg-bone" : "hover:bg-bone/60"
                     }`}
                   >
-                    {venture.meta}
-                  </p>
-                  <h3 className="mt-1.5 font-sans font-semibold text-[17px] sm:text-[18px] leading-[1.3] tracking-[-0.015em] text-[#F8F9FA]">
-                    {venture.name}
-                  </h3>
-                </div>
+                    <span
+                      aria-hidden="true"
+                      className={`absolute left-0 inset-y-2.5 w-[2px] bg-cobalt transition-opacity duration-150 ${
+                        isSelected ? "opacity-100" : "opacity-0"
+                      }`}
+                    />
 
-                {leadStat && (
-                  <p className="pt-4 border-t border-white/10 flex items-baseline gap-2.5">
-                    <span className="font-sans font-semibold text-[18px] leading-none tracking-[-0.02em] text-[#F8F9FA] tabular-nums">
-                      {leadStat.value}
-                    </span>
-                    <span className="text-[13px] text-[#AEB5C4]">
-                      {leadStat.label}
-                    </span>
-                  </p>
-                )}
-              </button>
-            );
-          })}
-        </div>
+                    <span className="flex items-center gap-3.5 min-w-0">
+                      {venture.logo && (
+                        <span
+                          className={`w-10 h-10 flex items-center justify-center shrink-0 overflow-hidden ${
+                            key === "thalassic"
+                              ? "rounded-full bg-white ring-1 ring-ink/12"
+                              : ""
+                          }`}
+                        >
+                          <Image
+                            src={venture.logo}
+                            alt=""
+                            aria-hidden="true"
+                            width={40}
+                            height={40}
+                            className={
+                              key === "thalassic"
+                                ? "w-full h-full object-cover scale-[1.03]"
+                                : key === "hpay"
+                                  ? "h-10 w-auto object-contain"
+                                  : "w-9 h-9 object-contain"
+                            }
+                          />
+                        </span>
+                      )}
 
-        {/* Selected Venture Detail Sheet */}
-        <div
-          key={activeVenture}
-          id={`venture-panel-${activeVenture}`}
-          role="tabpanel"
-          aria-labelledby={`venture-tab-${activeVenture}`}
-          tabIndex={0}
-          className="mt-5 bg-[#2B313E] border border-white/15 p-6 sm:p-9 lg:p-11 outline-none focus-visible:outline-2 focus-visible:outline-[#9BB2FF] focus-visible:outline-offset-2 animate-[fadeOnly_150ms_ease-out]"
-        >
-          {/* Tier 1: Overview + Key Figures */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-y-8 lg:gap-x-12 items-start">
-            <div className="lg:col-span-5 min-w-0">
-              <p className="text-[12.5px] font-medium text-[#9BB2FF]">
-                {currentVenture.meta}
-              </p>
-              <h3 className="mt-1.5 font-sans font-semibold text-[clamp(1.45rem,2.1vw,1.95rem)] leading-[1.2] tracking-[-0.02em] text-[#F8F9FA]">
-                {currentVenture.name}
-              </h3>
-              <p className="mt-3.5 text-[15.5px] sm:text-[16px] leading-[1.65] text-[#D0D5DF] max-w-[46ch] text-pretty">
-                {currentVenture.overview}
-              </p>
+                      <span className="min-w-0">
+                        <span
+                          className={`block font-sans font-semibold text-base sm:text-lg leading-snug tracking-[-0.015em] truncate transition-colors duration-150 ${
+                            isSelected ? "text-ink" : "text-ink/85"
+                          }`}
+                        >
+                          {venture.shortName}
+                        </span>
+                        <span
+                          className={`mt-0.5 block text-sm leading-tight truncate transition-colors duration-150 ${
+                            isSelected ? "text-cobalt" : "text-ink-muted"
+                          }`}
+                        >
+                          {venture.meta}
+                        </span>
+                      </span>
+                    </span>
+
+                    <ArrowRight
+                      className={`hidden lg:block w-4 h-4 shrink-0 transition-all duration-150 ${
+                        isSelected
+                          ? "text-cobalt opacity-100 translate-x-0"
+                          : "text-ink-muted opacity-50 -translate-x-0.5"
+                      }`}
+                    />
+                    <ArrowDown
+                      className={`block lg:hidden w-4 h-4 shrink-0 transition-all duration-150 ${
+                        isSelected
+                          ? "text-cobalt opacity-100 translate-y-0"
+                          : "text-ink-muted opacity-50 -translate-y-0.5"
+                      }`}
+                    />
+                  </button>
+                );
+              })}
             </div>
-
-            <ul
-              className={`lg:col-span-6 lg:col-start-7 min-w-0 pt-7 border-t border-white/12 lg:border-t-0 lg:pt-1 grid gap-x-6 sm:gap-x-8 gap-y-6 ${
-                currentVenture.stats.length === 4
-                  ? "grid-cols-2 sm:grid-cols-4"
-                  : "grid-cols-2 sm:grid-cols-3"
-              }`}
-            >
-              {currentVenture.stats.map((stat) => (
-                <li key={stat.label}>
-                  <p className="font-sans font-semibold text-[22px] sm:text-[26px] leading-[1.15] tracking-[-0.02em] text-[#F8F9FA] tabular-nums">
-                    {stat.value}
-                  </p>
-                  <p className="mt-1 text-[13px] leading-[1.4] text-[#AEB5C4]">
-                    {stat.label}
-                  </p>
-                </li>
-              ))}
-            </ul>
           </div>
 
-          {/* Tier 2: Capabilities */}
-          <div
-            className={`mt-8 pt-7 border-t border-white/12 grid gap-x-12 gap-y-8 ${
-              currentVenture.columns.length > 1
-                ? "grid-cols-1 md:grid-cols-2"
-                : "grid-cols-1"
-            }`}
-          >
-            {currentVenture.columns.map((col) => (
-              <div key={col.heading} className="min-w-0">
-                <h4 className="font-mono text-[10.5px] tracking-[0.14em] uppercase text-[#AEB5C4] mb-3.5">
-                  {col.heading}
-                </h4>
-
-                <ul
-                  className={`grid gap-x-10 gap-y-2.5 ${
-                    currentVenture.columns.length === 1
-                      ? "grid-cols-1 md:grid-cols-2"
-                      : "grid-cols-1"
+          {/* Right Rail: Locked-Height Venture Dossier Stack (prevents height jump on tab change) */}
+          <div className="lg:col-span-7 lg:col-start-6 min-w-0 grid grid-cols-1">
+            {ventureEntries.map(([key, venture]) => {
+              const isSelected = activeVenture === key;
+              return (
+                <div
+                  key={key}
+                  id={`venture-panel-${key}`}
+                  role="tabpanel"
+                  aria-labelledby={`venture-tab-${key}`}
+                  aria-hidden={!isSelected}
+                  inert={isSelected ? undefined : true}
+                  className={`col-start-1 row-start-1 bg-bone border border-ink/12 p-6 sm:p-9 lg:p-11 flex-col transition-opacity duration-150 ${
+                    isSelected
+                      ? "flex opacity-100 pointer-events-auto relative z-10"
+                      : "hidden lg:flex lg:opacity-0 lg:pointer-events-none lg:select-none"
                   }`}
                 >
-                  {col.items.map((point) => (
-                    <li
-                      key={point}
-                      className="flex items-start gap-2.5 text-[14.5px] leading-[1.55] text-[#D0D5DF]"
-                    >
-                      <span
-                        aria-hidden="true"
-                        className="mt-[10px] h-px w-2.5 shrink-0 bg-[#9BB2FF]"
-                      />
-                      <span>{point}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+                  {/* Tier 1: Venture Identity */}
+                  <div className="pb-6 border-b border-ink/12 flex items-center gap-4 sm:gap-5">
+                    {venture.logo && (
+                      <div
+                        className={`w-14 h-14 flex items-center justify-center shrink-0 overflow-hidden ${
+                          key === "thalassic"
+                            ? "rounded-full bg-white ring-1 ring-ink/12"
+                            : ""
+                        }`}
+                      >
+                        <Image
+                          src={venture.logo}
+                          alt={venture.logoAlt || `${venture.name} logo`}
+                          width={56}
+                          height={56}
+                          className={
+                            key === "thalassic"
+                              ? "w-full h-full object-cover scale-[1.03]"
+                              : key === "hpay"
+                                ? "h-14 w-auto object-contain"
+                                : "w-12 h-12 object-contain"
+                          }
+                        />
+                      </div>
+                    )}
+
+                    <div className="min-w-0">
+                      <p className="text-sm font-medium text-cobalt">
+                        {venture.meta}
+                      </p>
+                      <h3
+                        id={`venture-panel-heading-${key}`}
+                        tabIndex={-1}
+                        className="mt-1 font-sans font-semibold text-2xl sm:text-3xl leading-[1.15] tracking-[-0.02em] text-ink outline-none"
+                      >
+                        {venture.name}
+                      </h3>
+                    </div>
+                  </div>
+
+                  {/* Tier 2: Editorial Overview */}
+                  <p className="mt-6 text-base sm:text-lg leading-[1.68] text-ink-muted max-w-[58ch] text-pretty">
+                    {venture.overview}
+                  </p>
+
+                  {/* Tier 3: Key Figures */}
+                  <ul
+                    className={`mt-7 pt-6 border-t border-ink/12 grid gap-x-6 sm:gap-x-8 gap-y-5 ${
+                      venture.stats.length === 4
+                        ? "grid-cols-2 sm:grid-cols-4"
+                        : "grid-cols-2 sm:grid-cols-3"
+                    }`}
+                  >
+                    {venture.stats.map((stat) => (
+                      <li key={stat.label}>
+                        <p className="font-sans font-semibold text-2xl sm:text-3xl leading-[1.15] tracking-[-0.02em] text-ink tabular-nums">
+                          {stat.value}
+                        </p>
+                        <p className="mt-1 text-sm leading-[1.4] text-ink-muted">
+                          {stat.label}
+                        </p>
+                      </li>
+                    ))}
+                  </ul>
+
+                  {/* Tier 4: Capabilities */}
+                  <div
+                    className={`mt-7 pt-6 border-t border-ink/12 grid gap-x-10 gap-y-7 ${
+                      venture.columns.length > 1
+                        ? "grid-cols-1 md:grid-cols-2"
+                        : "grid-cols-1"
+                    }`}
+                  >
+                    {venture.columns.map((col) => (
+                      <div key={col.heading} className="min-w-0">
+                        <h4 className="text-sm font-medium text-ink-muted mb-3">
+                          {col.heading}
+                        </h4>
+
+                        <ul
+                          className={`grid gap-x-8 gap-y-2 ${
+                            venture.columns.length === 1
+                              ? "grid-cols-1 sm:grid-cols-2"
+                              : "grid-cols-1"
+                          }`}
+                        >
+                          {col.items.map((point) => (
+                            <li
+                              key={point}
+                              className="flex items-start gap-2.5 text-base leading-[1.6] text-ink-muted"
+                            >
+                              <span
+                                aria-hidden="true"
+                                className="mt-[12px] h-px w-2.5 shrink-0 bg-cobalt"
+                              />
+                              <span>{point}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Tier 5: Contextual Contact Bridge pinned consistently to panel bottom */}
+                  <div className="mt-auto pt-8">
+                    <div className="pt-6 border-t border-ink/12 flex flex-wrap items-center justify-between gap-4">
+                      <p className="text-sm text-ink-muted">
+                        {venture.statusLabel}
+                      </p>
+
+                      <button
+                        type="button"
+                        onClick={handleInquireVenture}
+                        className="group inline-flex items-center gap-2 min-h-[44px] py-2 -my-1 px-2 -mx-2 text-sm font-medium text-cobalt hover:text-cobalt-hover transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-cobalt focus-visible:outline-offset-2 cursor-pointer"
+                      >
+                        <span>Inquire about {venture.shortName}</span>
+                        <ArrowDown className="w-4 h-4 transition-transform duration-150 group-hover:translate-y-0.5 motion-reduce:transform-none" />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>

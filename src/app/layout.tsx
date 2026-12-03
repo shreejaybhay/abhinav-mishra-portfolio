@@ -1,12 +1,6 @@
 import type { Metadata } from "next";
-import { Syne, Instrument_Serif, Inter, JetBrains_Mono } from "next/font/google";
+import { Instrument_Serif, Inter } from "next/font/google";
 import "./globals.css";
-
-const syne = Syne({
-  subsets: ["latin"],
-  weight: ["600", "700", "800"],
-  variable: "--font-syne",
-});
 
 const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
@@ -21,16 +15,10 @@ const inter = Inter({
   variable: "--font-inter",
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-jetbrains-mono",
-});
-
 export const metadata: Metadata = {
-  title: "Abhinav Mishra — Director & Founder",
+  title: "Abhinav Mishra — Founder & Director",
   description:
-    "Director & Founder of Sapphire Infotech Solutions, Hari Om Thalassic, and HPAY. Connecting people, industries, and opportunities through technology-driven solutions.",
+    "Founder of Hari Om Thalassic and CRESCENT TECHWORKS INNOVATIONS LLP, and former Director of HPAY. Building durable platforms across maritime, software, and fintech.",
 };
 
 export default function RootLayout({
@@ -41,9 +29,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${syne.variable} ${instrumentSerif.variable} ${inter.variable} ${jetbrainsMono.variable} scroll-smooth`}
+      className={`${instrumentSerif.variable} ${inter.variable} scroll-smooth`}
     >
-      <body className="bg-bone text-ink font-sans antialiased selection:bg-cobalt selection:text-white">
+      <body
+        suppressHydrationWarning
+        className="bg-bone text-ink font-sans antialiased selection:bg-cobalt selection:text-white"
+      >
         {children}
       </body>
     </html>

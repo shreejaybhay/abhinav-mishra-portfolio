@@ -1,21 +1,16 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-syne: var(--font-syne), sans-serif;
   --font-serif: var(--font-instrument-serif), serif;
   --font-sans: var(--font-inter), sans-serif;
-  --font-mono: var(--font-jetbrains-mono), monospace;
 
   --color-bone: #F2EFE9;
   --color-bone-soft: #E9E5DC;
   --color-stone-card: #DFDDD6;
   --color-ink: #111110;
   --color-ink-muted: #454440;
-  --color-ink-subtle: #73716B;
   --color-cobalt: #1434CB;
   --color-cobalt-hover: #0E2699;
-  --color-cobalt-light: #7692FF;
-  --color-obsidian: #0E0E0D;
 }
 
 @layer base {
@@ -26,7 +21,7 @@
   }
 
   body {
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 }
 
