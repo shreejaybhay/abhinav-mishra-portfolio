@@ -121,7 +121,7 @@ export default function HeroSection() {
                   Fintech
                 </p>
                 <p className="mt-1 text-base font-medium text-ink leading-snug tabular-nums">
-                  HPAY (2023–2026)
+                  HPAY 
                 </p>
               </div>
             </div>

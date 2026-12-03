@@ -78,7 +78,7 @@ export default function Navbar() {
             }}
             className="inline-flex items-center min-h-[44px] font-sans font-semibold text-base tracking-[-0.02em] text-ink hover:text-cobalt transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-cobalt focus-visible:outline-offset-4"
           >
-            Abhinav Mishra
+            Abhinavkumar Mishra
           </a>
 
           <nav
